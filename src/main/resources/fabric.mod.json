@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "autoinvis",
+	"version": "${version}",
+	"name": "AutoInvis",
+	"description": "Client-side mod: automatically drinks an invisibility potion from the hotbar when the effect is about to run out.",
+	"authors": [
+		"Jnine"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.autoinvis.AutoInvisClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
