@@ -50,7 +50,7 @@ public class AutoInvisClient implements ClientModInitializer {
 				"key.autoinvis.toggle",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_K,
-				KeyMapping.Category.MISC
+				"key.categories.misc"
 		));
 		ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
 	}
@@ -125,8 +125,8 @@ public class AutoInvisClient implements ClientModInitializer {
 			return;
 		}
 
-		previousSlot = inventory.getSelectedSlot();
-		inventory.setSelectedSlot(slot);
+		previousSlot = inventory.selected;
+		inventory.selected = slot;
 		mc.gameMode.useItem(player, InteractionHand.MAIN_HAND);
 		mc.options.keyUse.setDown(true);
 		drinking = true;
@@ -136,7 +136,7 @@ public class AutoInvisClient implements ClientModInitializer {
 	private void finishDrinking(Minecraft mc, LocalPlayer player) {
 		mc.options.keyUse.setDown(false);
 		if (previousSlot >= 0 && previousSlot <= 8) {
-			player.getInventory().setSelectedSlot(previousSlot);
+			player.getInventory().selected = previousSlot;
 		}
 		previousSlot = -1;
 		drinking = false;
